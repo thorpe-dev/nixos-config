@@ -64,11 +64,28 @@ in
     };
   };
 
-  nix.settings.auto-optimise-store = true;
+  nix.settings = {
+    auto-optimise-store = true;
+    experimental-features = [ "nix-command" "flakes" ];
+  };
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 30d";
+  };
+
+  # Prefer compressed RAM before falling back to the disk swap partition.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 25;
+    priority = 100;
+  };
+
+  services.smartd.enable = true;
+  services.fwupd.enable = true;
+  services.journald.settings.Journal = {
+    Storage = "persistent";
+    SystemMaxUse = "1G";
   };
 
   # Set your time zone.
@@ -128,6 +145,31 @@ in
     neovim
     vim
     wget
+
+    # Search and navigation
+    fd
+    fzf
+    ripgrep
+    tree
+
+    # Diagnostics
+    btop
+    lsof
+    ncdu
+    pciutils
+    smartmontools
+    strace
+    usbutils
+
+    # Development
+    curl
+    jq
+    nixfmt
+    shellcheck
+    tmux
+    unzip
+    yq-go
+    zip
   ];
 
   # support ghostty and other terminals

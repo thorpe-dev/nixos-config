@@ -11,3 +11,11 @@ Keep credentials out of the Nix files, including `local.nix`.
 The target Codex package must support `codex remote-control --no-daemon`. After signing in as `codex-node`, run `sudo systemctl start codex-node` from the admin account. Systemd supervises the foreground process and restarts it after 15 seconds if it exits.
 
 Weekly Nix garbage collection prunes old profile generations with a 30-day rollback window. The boot menu lists up to 10 configurations.
+
+## Host maintenance
+
+- Check disk monitoring with `sudo journalctl -u smartd -b` and disk health with `sudo smartctl -H /dev/nvme0` on an NVMe host.
+- Use `sudo journalctl -b -1` to inspect the previous boot. Persistent journals have a 1 GiB size limit.
+- Run `swapon --show` to check swap priorities. Compressed zram swap is sized at 25% of RAM and takes priority over the default disk swap.
+- Use `fwupdmgr get-devices` to inspect firmware support. Firmware installation is manual.
+- The Nix CLI and flakes are enabled. System upgrades still use the configured channel.
