@@ -65,6 +65,11 @@ in
   };
 
   nix.settings.auto-optimise-store = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
 
   # Set your time zone.
   time.timeZone = local.timeZone;
@@ -90,7 +95,13 @@ in
     variant = "";
   };
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  assertions = [
+    {
+      assertion = local.username != "codex-node";
+      message = "Choose a different admin username in local.nix. codex-node is reserved for Codex remote control.";
+    }
+  ];
+
   users.users.${local.username} = {
     isNormalUser = true;
     description = local.fullName;

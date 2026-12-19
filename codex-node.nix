@@ -21,11 +21,10 @@
       NoNewPrivileges = true;
       # After the first device login, start this unit to bring the host online.
       ExecCondition = "${pkgs.codex}/bin/codex login status";
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.codex}/bin/codex remote-control start";
-      ExecStop = "${pkgs.codex}/bin/codex remote-control stop";
-      Restart = "on-failure";
+      Type = "exec";
+      ExecStart = "${pkgs.codex}/bin/codex remote-control --no-daemon";
+      KillSignal = "SIGINT";
+      Restart = "always";
       RestartSec = "15s";
     };
   };
